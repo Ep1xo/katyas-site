@@ -1,4 +1,5 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
+import BookingBlock from './BookingBlock';
 import ContactWindow from "./ContactWindow";
 import AllGallery from './Portfolio-Components/AllGallery';
 import PersonalShooting from './Portfolio-Components/PersonalShooting';
@@ -31,25 +32,24 @@ function App() {
   const openContactWindow = () => setShowContactWindow(true);
   const closeContactWindow = () => setShowContactWindow(false);
 
-  const [scroll, setScroll] = useState(0);
-
   const upButton = () => {
     window.scrollTo({top: 0, left: 0, behavior: 'smooth'})
   }
 
-  const toBlock = (height) => {
-    window.scrollTo({top: height, left: 0, behavior: 'smooth'})
-  }
+  const toBlock = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <div>
       <header>
         <div className="navigation">
           <button onClick={upButton}>Головна</button>
-          <button onClick={(e) => toBlock(e.target.getAttribute('height'))} height="800">Послуги</button>
-          <button onClick={(e) => toBlock(e.target.getAttribute('height'))} height="1540">Портфоліо</button>
-          <button onClick={(e) => toBlock(e.target.getAttribute('height'))} height="2520">Гарантії</button>
-          <button onClick={(e) => toBlock(e.target.getAttribute('height'))} height="3270">FAQ</button>
+          <button onClick={() => toBlock('services')}>Послуги</button>
+          <button onClick={() => toBlock('portfolio')}>Портфоліо</button>
+          <button onClick={() => toBlock('booking')}>Запис</button>
+          <button onClick={() => toBlock('guarantees')}>Гарантії</button>
+          <button onClick={() => toBlock('faq')}>FAQ</button>
         </div>
         <div className="contacts">
           <button onClick={openContactWindow}>Контакти</button>
@@ -65,11 +65,12 @@ function App() {
         <div className='main-info'>
           <h1>Фотографиня <span className='Katerina'>Катерина</span></h1>
           <h2>Світло. Справжність. Ти.</h2>
+          <button className="booking-cta" onClick={() => toBlock('booking')}>Записатися на фотосесію</button>
         </div>
         <div><img className='main-photo' src={`${process.env.PUBLIC_URL}/images/all/Katerinn_MAIN_PHOTO.jpg`}/></div>
       </div>
 
-      <div className='service-block' draggable="false">
+      <div className='service-block' id='services' draggable="false">
         <h1 style={{fontSize: '52px'}}>ПОСЛУГИ</h1>
         <div className="margin-text">
           <p>
@@ -102,12 +103,12 @@ function App() {
             </div>
 
           <p>
-            Напишіть мені, щоб дізнатися більше про мою роботу або <span className="portfolio-hover" onClick={openContactWindow}>забронюйте зйомку.</span>
+            Напишіть мені, щоб дізнатися більше про мою роботу, або <button className="booking-inline" onClick={() => toBlock('booking')}>забронюйте зйомку онлайн</button>.
           </p>
         </div>
       </div>
 
-      <div className="portfolio-block">
+      <div className="portfolio-block" id="portfolio">
         <h1>ПОРТФОЛІО</h1>
 
         
@@ -134,7 +135,9 @@ function App() {
         </div>
       </div>
 
-      <div className='guaranties-block'>
+      <BookingBlock />
+
+      <div className='guaranties-block' id='guarantees'>
         <h1>ГАРАНТІЇ</h1>
 
         <div className='guarantie'>
@@ -164,12 +167,12 @@ function App() {
         </div>
       </div>
 
-      <div className='faq-block'>
+      <div className='faq-block' id='faq'>
         <h1>FAQ</h1>
         <div className='faq'>
           <div>
             <div className='question-element-opener'>
-            <FaqBlock question="Як забронювати фотосесію?" answer="Зв'яжіться зі мною в соцмережах, ми підберемо зручну дату." />
+            <FaqBlock question="Як забронювати фотосесію?" answer="Скористайтеся формою онлайн-запису або зв’яжіться зі мною в соцмережах, щоб узгодити дату." />
             </div>
             <div className='question-element'>
               <FaqBlock question="Де відбуваються зйомки?" answer="На вулиці, у студії чи за домовленістю, все обговоримо заздалегідь." />
