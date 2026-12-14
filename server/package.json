@@ -1,0 +1,21 @@
+{
+  "name": "katya-photography-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local REST API for the Katya Photography coursework",
+  "main": "server.js",
+  "scripts": {
+    "setup": "node setup-db.js",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js",
+    "verify": "node verify.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mysql2": "^3.14.0"
+  }
+}
