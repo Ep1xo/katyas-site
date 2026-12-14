@@ -16,6 +16,7 @@ function loadConfig() {
     throw new Error('Missing database credentials. Run npm run setup first.');
   }
   return {
+    adminSecret: env.ADMIN_JWT_SECRET,
     host: env.HOST || '127.0.0.1', port: port('PORT', 3001),
     frontendOrigins: (env.FRONTEND_ORIGINS || 'http://localhost:3000,http://127.0.0.1:3000').split(',').map(s => s.trim()).filter(Boolean),
     db: { host: env.DB_HOST || '127.0.0.1', port: port('DB_PORT', 3306), user: env.DB_USER, password: env.DB_PASSWORD, database: env.DB_NAME }

@@ -110,6 +110,7 @@ export default function BookingBlock() {
             <p>Ваш час заброньовано. Збережіть персональне посилання та не передавайте його іншим особам.</p>
             <button className="booking-submit" type="button" onClick={copyLink}>{copied ? 'Посилання скопійовано' : 'Скопіювати посилання'}</button>
             {showLink && <label>Персональне посилання<input readOnly value={editLink(receipt.editToken)} onFocus={e => e.target.select()} /></label>}
+            <a className="booking-inline" href={editLink(receipt.editToken)}>Редагувати запис</a>
             <button className="booking-inline" type="button" onClick={reset}>Створити новий запис</button>
           </div> : <fieldset disabled={sending}>
             <label>Тематика фотосесії

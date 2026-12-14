@@ -1,0 +1,13 @@
+.booking-edit-page { min-height: 100vh; padding-top: 42px; }
+.booking-edit-top { max-width: 1120px; margin: 0 auto 30px; display: grid; gap: 12px; }
+.booking-edit-top .booking-inline { justify-self: start; }
+.booking-edit-top h1 { font-family: 'Trebuchet MS', sans-serif; font-size: clamp(32px, 5vw, 48px); line-height: 1.08; margin: 0; }
+.booking-edit-grid .booking-intro { padding-top: 0; }
+.booking-edit-panel { max-width: 680px; margin: auto; }
+.booking-edit-summary { display: grid; gap: 10px; padding: 22px; border: 1px solid #ddd; border-radius: 18px; background: #fff; overflow-wrap: anywhere; }
+.booking-edit-summary strong { font-size: 23px; }
+.booking-edit-summary p { margin: 0; font-size: 16px; }
+.booking-edit-status { justify-self: start; border-radius: 20px; padding: 6px 14px; background: #ededee; font-weight: 600; font-size: 14px; }
+.booking-edit-page input[readonly] { background: #f4f4f4; color: #555; }
+.booking-edit-page .booking-edit-message { margin-top: 14px; }
+.booking-edit-panel > .booking-hint { margin-top: 16px; }

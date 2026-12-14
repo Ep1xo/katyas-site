@@ -1,0 +1,12 @@
+.admin-area { min-height: 100vh; padding: 42px 5vw 70px; }
+.admin-area-inner { max-width: 1120px; margin: auto; }
+.admin-back { display: inline-block; margin-bottom: 28px; }
+.admin-login { max-width: 440px; margin: 32px auto; }
+.admin-login .booking-hint { margin-bottom: 20px; }
+.admin-login fieldset { gap: 18px; }
+.admin-login .booking-submit { margin-top: 8px; }
+.admin-panel { border-radius: 22px; background: #ededee; padding: clamp(20px, 4vw, 38px); }
+.admin-panel-heading { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; }
+.admin-panel-heading h1 { font: 700 clamp(28px, 4vw, 44px)/1.1 'Trebuchet MS', sans-serif; margin: 12px 0; }
+.admin-panel .booking-hint { margin-top: 20px; }
+.bottom-part .admin-footer-link { color: inherit; font: 14px 'Segoe UI', sans-serif; text-decoration: underline; text-underline-offset: 3px; margin: 8px; }

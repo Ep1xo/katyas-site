@@ -1,5 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import BookingBlock from './BookingBlock';
+import BookingEdit from './BookingEdit';
+import AdminArea from './admin/AdminArea';
+import { parseEditHash } from './bookingEditUtils';
 import ContactWindow from "./ContactWindow";
 import AllGallery from './Portfolio-Components/AllGallery';
 import PersonalShooting from './Portfolio-Components/PersonalShooting';
@@ -8,7 +11,7 @@ import LoveStory from './Portfolio-Components/LoveStory';
 import Pregnant from './Portfolio-Components/Pregnant';
 import FaqBlock from './FaqBlock';
 
-function App() {
+function LandingPage() {
   const [showContactWindow, setShowContactWindow] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -199,9 +202,24 @@ function App() {
       <div className='bottom-part'>
         <img src={`${process.env.PUBLIC_URL}/images/full-logo.jpg`}/>
         <p>© 2025 Katerinn Video. Усі права застережено.</p>
+        <a className='admin-footer-link' href='#/login'>Вхід адміністратора</a>
       </div>
     </div>
   );
+}
+
+function App() {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+  useEffect(() => { window.scrollTo(0, 0); }, [hash]);
+  const route = parseEditHash(hash);
+  if (route.isEdit) return <BookingEdit key={hash} token={route.token} />;
+  if (hash === '#/login' || hash === '#/admin') return <AdminArea />;
+  return <LandingPage />;
 }
 
 export default App;

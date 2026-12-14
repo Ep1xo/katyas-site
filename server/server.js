@@ -4,8 +4,9 @@ const { loadConfig } = require('./config');
 const { createPool } = require('./db');
 const { createScheduleService } = require('./services/schedule');
 const { createBookingRouter } = require('./routes/booking');
+const { createAdminAuthRouter } = require('./routes/auth');
 
-function createApp(pool, schedule, frontendOrigins) {
+function createApp(pool, schedule, frontendOrigins, adminSecret) {
   const app = express();
   app.disable('x-powered-by');
   app.use('/api', (req, res, next) => {
@@ -27,9 +28,10 @@ function createApp(pool, schedule, frontendOrigins) {
     res.json({ status: 'ok', database: 'connected', name: row.name, mysqlVersion: row.version });
   });
   app.use('/api', createBookingRouter(pool, schedule));
+  app.use('/api/admin', createAdminAuthRouter(pool, adminSecret));
   app.use((_req, res) => res.status(404).json({ code: 'NOT_FOUND', message: 'Ресурс не знайдено.' }));
   app.use((err, _req, res, _next) => {
-    if ([400, 401, 404, 409].includes(err.status) && err.publicCode) return res.status(err.status).json({ code: err.publicCode, message: err.message });
+    if ([400, 401, 404, 409, 429].includes(err.status) && err.publicCode) return res.status(err.status).json({ code: err.publicCode, message: err.message });
     if (err.type === 'entity.parse.failed') return res.status(400).json({ code: 'INVALID_JSON', message: 'Некоректні дані.' });
     if (err.type === 'entity.too.large') return res.status(413).json({ code: 'PAYLOAD_TOO_LARGE', message: 'Завеликий запит.' });
     // Never print SQL, request bodies, tokens or credentials.
@@ -47,7 +49,7 @@ async function start() {
     const [[row]] = await pool.execute('SELECT DATABASE() AS name, VERSION() AS version, CURRENT_USER() AS account');
     const schedule = createScheduleService(pool);
     await schedule.ensureSchedule();
-    const app = createApp(pool, schedule, config.frontendOrigins);
+    const app = createApp(pool, schedule, config.frontendOrigins, config.adminSecret);
     const server = await new Promise((resolve, reject) => {
       const listener = app.listen(config.port, config.host, () => resolve(listener));
       listener.once('error', reject);
