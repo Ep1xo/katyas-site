@@ -107,6 +107,9 @@ export default function BookingBlock() {
             <h4>Запис підтверджено!</h4>
             <p>Номер запису: <strong>№{receipt.id}</strong></p>
             <p>{receipt.booking.photoTypeName} · {receipt.booking.date} · {receipt.booking.startTime}</p>
+            {receipt.notification === 'captured' && <p>Лист отримано в локальній тестовій пошті.</p>}
+            {receipt.notification === 'sent' && <p>Лист передано поштовому серверу.</p>}
+            {receipt.notification === 'failed' && <p className="booking-error">Запис збережено, але лист не вдалося надіслати. Обов’язково збережіть посилання нижче.</p>}
             <p>Ваш час заброньовано. Збережіть персональне посилання та не передавайте його іншим особам.</p>
             <button className="booking-submit" type="button" onClick={copyLink}>{copied ? 'Посилання скопійовано' : 'Скопіювати посилання'}</button>
             {showLink && <label>Персональне посилання<input readOnly value={editLink(receipt.editToken)} onFocus={e => e.target.select()} /></label>}

@@ -87,7 +87,7 @@ function EditForm({ token, initial, reload }) {
     try {
       const result = await saveManagedBooking(token, editPayload(draft), saved);
       setSaved(result.booking); setDraft(draftFromBooking(result.booking));
-      setNotice(result.changed ? 'Зміни успішно збережено.' : 'Дані не змінено.');
+      setNotice(result.changed ? 'Зміни успішно збережено.' + (result.notification === 'captured' ? ' Лист отримано в тестовій пошті.' : result.notification === 'sent' ? ' Лист передано поштовому серверу.' : result.notification === 'failed' ? ' Лист не вдалося надіслати.' : '') : 'Дані не змінено.');
       setAvailability(null);
     } catch (err) {
       if (!err.status || err.status >= 500 || ['BOOKING_CHANGED', 'BOOKING_NOT_EDITABLE', 'BOOKING_NOT_FOUND', 'INVALID_DATE'].includes(err.code)) {

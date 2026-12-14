@@ -5,8 +5,9 @@ const { createPool } = require('./db');
 const { createScheduleService } = require('./services/schedule');
 const { createBookingRouter } = require('./routes/booking');
 const { createAdminAuthRouter } = require('./routes/auth');
+const { startMailer } = require('./mailer');
 
-function createApp(pool, schedule, frontendOrigins, adminSecret) {
+function createApp(pool, schedule, frontendOrigins, adminSecret, notify = async () => 'failed') {
   const app = express();
   app.disable('x-powered-by');
   app.use('/api', (req, res, next) => {
@@ -27,8 +28,8 @@ function createApp(pool, schedule, frontendOrigins, adminSecret) {
     const [[row]] = await pool.execute('SELECT DATABASE() AS name, VERSION() AS version');
     res.json({ status: 'ok', database: 'connected', name: row.name, mysqlVersion: row.version });
   });
-  app.use('/api', createBookingRouter(pool, schedule));
-  app.use('/api/admin', createAdminAuthRouter(pool, adminSecret));
+  app.use('/api', createBookingRouter(pool, schedule, notify));
+  app.use('/api/admin', createAdminAuthRouter(pool, adminSecret, schedule, notify));
   app.use((_req, res) => res.status(404).json({ code: 'NOT_FOUND', message: 'Ресурс не знайдено.' }));
   app.use((err, _req, res, _next) => {
     if ([400, 401, 404, 409, 429].includes(err.status) && err.publicCode) return res.status(err.status).json({ code: err.publicCode, message: err.message });
@@ -45,11 +46,13 @@ function createApp(pool, schedule, frontendOrigins, adminSecret) {
 async function start() {
   const config = loadConfig();
   const pool = createPool(config.db);
+  let mailer;
   try {
     const [[row]] = await pool.execute('SELECT DATABASE() AS name, VERSION() AS version, CURRENT_USER() AS account');
     const schedule = createScheduleService(pool);
     await schedule.ensureSchedule();
-    const app = createApp(pool, schedule, config.frontendOrigins, config.adminSecret);
+    mailer = await startMailer();
+    const app = createApp(pool, schedule, config.frontendOrigins, config.adminSecret, mailer.notify);
     const server = await new Promise((resolve, reject) => {
       const listener = app.listen(config.port, config.host, () => resolve(listener));
       listener.once('error', reject);
@@ -62,11 +65,12 @@ async function start() {
     const stop = () => {
       if (stopping) return;
       stopping = true;
-      server.close(() => pool.end().catch(() => {}));
+      server.close(() => { mailer.close(); pool.end().catch(() => {}); });
     };
     process.on('SIGINT', stop);
     process.on('SIGTERM', stop);
   } catch (err) {
+    if (mailer) mailer.close();
     await pool.end().catch(() => {});
     throw err;
   }

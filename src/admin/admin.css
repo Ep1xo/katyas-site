@@ -10,3 +10,39 @@
 .admin-panel-heading h1 { font: 700 clamp(28px, 4vw, 44px)/1.1 'Trebuchet MS', sans-serif; margin: 12px 0; }
 .admin-panel .booking-hint { margin-top: 20px; }
 .bottom-part .admin-footer-link { color: inherit; font: 14px 'Segoe UI', sans-serif; text-decoration: underline; text-underline-offset: 3px; margin: 8px; }
+.admin-area-inner { max-width: 1320px; }
+.admin-panel-heading .booking-hint { margin: 0 0 12px; }
+.admin-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 24px 0 16px; }
+.admin-stat, .admin-card { background: white; border: 1px solid #ddd; border-radius: 16px; padding: 18px; min-width: 0; }
+.admin-stat { display: grid; gap: 8px; }
+.admin-stat span { font-size: 14px; color: #555; }
+.admin-stat strong { font-size: 32px; line-height: 1; }
+.admin-card { margin-top: 16px; }
+.admin-card h2 { font: 700 21px/1.25 'Segoe UI',sans-serif; margin: 0 0 12px; }
+.admin-card .booking-hint { margin: 0 0 14px; }
+.admin-card label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; min-width: 0; }
+.admin-card input, .admin-card select { width: 100%; min-width: 0; border: 1px solid #c8c8c8; background: white; color: #222; border-radius: 8px; padding: 9px; font: 14px 'Segoe UI',sans-serif; }
+.admin-date-controls, .admin-filters, .admin-section-heading { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.admin-section-heading { justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.admin-section-heading h2 { margin: 0; }
+.admin-filters label { flex: 1 1 135px; }
+.admin-filters label:first-child { flex: 2 1 230px; }
+.admin-filter-actions { display: flex; align-items: center; gap: 10px; }
+.admin-action, .admin-cancel { border: 1px solid #141414; background: #141414; color: white; border-radius: 9px; padding: 9px 13px; font: 600 14px 'Segoe UI',sans-serif; cursor: pointer; }
+.admin-action.admin-secondary { background: white; color: #222; border-color: #bbb; }
+.admin-cancel { background: #fff4f0; color: #8b2817; border-color: #dbb5a8; }
+.admin-action:disabled, .admin-cancel:disabled, .admin-filter-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.admin-closed, .admin-count { font-size: 14px; margin: 15px 0 8px; overflow-wrap: anywhere; }
+.admin-table-wrap { overflow-x: auto; max-width: 100%; }
+.admin-table { border-collapse: collapse; width: 100%; min-width: 900px; font: 14px/1.4 'Segoe UI',sans-serif; text-align: left; }
+.admin-table th { background: #f2f2f2; font-weight: 700; }
+.admin-table td, .admin-table th { border-bottom: 1px solid #ddd; padding: 11px 9px; vertical-align: top; overflow-wrap: anywhere; }
+.admin-nowrap { white-space: nowrap; }
+.admin-contacts { min-width: 145px; max-width: 220px; }
+.admin-comment { max-width: 180px; }
+.admin-status { border-radius: 20px; padding: 5px 9px; font-size: 12px; font-weight: 600; display: inline-block; background: #e0f0e6; color: #224e32; white-space: nowrap; }
+.admin-status.cancelled { background: #fbe7e4; color: #922b21; }
+.admin-types { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 8px; }
+.admin-types div { display: flex; justify-content: space-between; gap: 10px; align-items: center; background: #f4f4f4; border-radius: 8px; padding: 10px; font-size: 14px; }
+.admin-panel button:focus-visible, .admin-panel input:focus-visible, .admin-panel select:focus-visible { outline: 2px solid #a7390a; outline-offset: 2px; }
+@media(max-width: 600px) { .admin-stats { grid-template-columns: 1fr; } .admin-card { padding: 12px; } .admin-area { padding: 24px 3vw; } .admin-panel { padding: 14px; } }

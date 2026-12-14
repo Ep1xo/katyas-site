@@ -19,3 +19,14 @@ export function readAdminSession(storage = window.sessionStorage) {
 export function saveAdminSession(token, storage = window.sessionStorage) {
   try { if (validToken(token)) storage.setItem(STORAGE_KEY, token); else storage.removeItem(STORAGE_KEY); } catch { /* private browsing may disable storage */ }
 }
+
+export function listBookings(token, filters, signal) {
+  return request(`/api/admin/bookings?${new URLSearchParams(filters)}`, { token, signal });
+}
+export function getStats(token, signal) { return request('/api/admin/stats', { token, signal }); }
+export function getBlockedDays(token, signal) { return request('/api/admin/blocked-days', { token, signal }); }
+export function cancelBooking(token, id) { return request(`/api/admin/bookings/${encodeURIComponent(id)}`, { token, method: 'DELETE' }); }
+export function setDayBlocked(token, date, blocked) {
+  return blocked ? request('/api/admin/blocked-days', { token, method: 'POST', body: { date } }) :
+    request(`/api/admin/blocked-days/${encodeURIComponent(date)}`, { token, method: 'DELETE' });
+}
