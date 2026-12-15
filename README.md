@@ -1,70 +1,63 @@
-# Getting Started with Create React App
+# Katya Photography — онлайн-запис на фотосесії
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Інформаційна система для курсової роботи з баз даних. React (Create React App), Node.js, Express, MySQL, mysql2, bcryptjs, JWT і Nodemailer. Інтерфейс українською мовою. Проєкт призначений для локальної демонстрації; GitHub Pages не розміщує сервер Express або MySQL.
 
-## Available Scripts
+## Вимоги
 
-In the project directory, you can run:
+- Node.js 22 або новіший, npm, Git.
+- MySQL Server, запущений на `127.0.0.1:3306`. Перевірено на Windows 11 з MySQL 26.10.0.
+- У Windows PowerShell використовуйте `npm.cmd`, якщо запуск `npm.ps1` заборонений.
 
-### `npm start`
+## Початкове налаштування (лише нове середовище)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Усі команди виконуються з кореня проєкту. Якщо база й облікові записи вже створені, повторно ініціалізувати їх не потрібно.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```powershell
+npm.cmd ci
+npm.cmd --prefix server ci
+& "C:\Program Files\MySQL\MySQL Server 26.10\bin\mysql.exe" --commands=ON --default-character-set=utf8mb4 -h 127.0.0.1 -P 3306 -u root -p -e "source database/install.sql"
+npm.cmd --prefix server run setup
+npm.cmd --prefix server run create-admins
+```
 
-### `npm test`
+За іншого шляху до клієнта MySQL змініть шлях у команді й задайте `$env:MYSQL_EXE` перед `setup`. Скрипт `setup` створює локальний обліковий запис MySQL з обмеженими правами та приватний `server/.env`. Скрипт `create-admins` створює `photographer` і `developer`, генерує паролі лише для нових облікових записів і налаштовує JWT. Збережіть паролі приватно. Не передавайте `.env`, секретні посилання чи вміст поштової скриньки.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Запуск
 
-### `npm run build`
+MySQL працює окремою системною службою. Відкрийте два термінали в корені проєкту:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```powershell
+# Термінал 1 — API
+npm.cmd --prefix server start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```powershell
+# Термінал 2 — React
+npm.cmd start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Сайт: `http://localhost:3000/katyas-site/`
+- Вхід адміністратора: `http://localhost:3000/katyas-site/#/login`
+- API: `http://127.0.0.1:3001/api/health`
+- Тестова пошта: `server/.mail-inbox/index.html` (відкривається локально, не публікується).
 
-### `npm run eject`
+Поштові повідомлення за замовчуванням передаються локальним SMTP і не надсилаються до зовнішніх скриньок. Конфігурація зовнішнього SMTP описана в `server/.env.example` та `docs/M08.md`; зовнішня доставка не перевірена.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Перевірка
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```powershell
+npm.cmd --prefix server test
+node --test .\scripts\verify-m04.mjs .\scripts\verify-m05.mjs .\scripts\verify-m06.mjs .\scripts\verify-m07.mjs
+npm.cmd run build
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+За наявності запущеного API виконайте `npm.cmd --prefix server run verify` для перевірки підключення та читання даних. Інші сценарії описані у документації етапів. Комплексне тестування M09 виконується на окремій базі з синтетичними даними після зупинки звичайного застосунку; див. `docs/M09.md`.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Структура
 
-## Learn More
+- `src/` — лендинг, онлайн-запис, редагування за персональним посиланням та адміністративний інтерфейс.
+- `server/` — REST API, транзакційна логіка, авторизація, SMTP та тести.
+- `database/` — SQL-схема, початкові дані, тести цілісності й демонстраційні скрипти.
+- `scripts/`, `docs/` — перевірки та документація етапів.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Не виконуйте `npm run deploy` для цієї локальної версії: статичне розгортання не забезпечить роботу API. Не додавайте в Git приватну конфігурацію, поштову скриньку, резервні копії та скриншоти з персональними даними. Для відтворення середовища зберігайте файли блокування залежностей і SQL-скрипти.

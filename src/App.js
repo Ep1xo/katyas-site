@@ -57,7 +57,7 @@ function LandingPage() {
         <div className="contacts">
           <button onClick={openContactWindow}>Контакти</button>
         </div>
-        <a className='instagram-logo' href="https://www.instagram.com/katerinn.video?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D" target="_blank">
+        <a className='instagram-logo' href="https://www.instagram.com/katerinn.video?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D" target="_blank" rel="noopener noreferrer">
           <img src={`${process.env.PUBLIC_URL}/icons/instagram.png`} alt="Instagram"/>
         </a>
       </header>
@@ -70,7 +70,7 @@ function LandingPage() {
           <h2>Світло. Справжність. Ти.</h2>
           <button className="booking-cta" onClick={() => toBlock('booking')}>Записатися на фотосесію</button>
         </div>
-        <div><img className='main-photo' src={`${process.env.PUBLIC_URL}/images/all/Katerinn_MAIN_PHOTO.jpg`}/></div>
+        <div><img className='main-photo' src={`${process.env.PUBLIC_URL}/images/all/Katerinn_MAIN_PHOTO.jpg`} alt="Фотографиня Катерина"/></div>
       </div>
 
       <div className='service-block' id='services' draggable="false">
@@ -81,27 +81,27 @@ function LandingPage() {
           </p>
 
             <div className='tag-services'>
-              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`}/></div>
+              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`} alt=""/></div>
               <span>Портретні зйомки</span>
             </div>
             <div className='tag-services'>
-              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`}/></div>
+              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`} alt=""/></div>
               <span>Фотографування подій</span>
             </div>
             <div className='tag-services'>
-              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`}/></div>
+              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`} alt=""/></div>
               <span>Креативні фотопроєкти</span>
             </div>
             <div className='tag-services'>
-              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`}/></div>
+              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`} alt=""/></div>
               <span>Ретушування зображень</span>
             </div>
             <div className='tag-services'>
-              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`}/></div>
+              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`} alt=""/></div>
               <span>Студійні зйомки</span>
             </div>
             <div className='tag-services'>
-              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`}/></div>
+              <div className='tag-icon'><img src={`${process.env.PUBLIC_URL}/icons/check.png`} alt=""/></div>
               <span>Сімейні фотосесії</span>
             </div>
 
@@ -144,28 +144,28 @@ function LandingPage() {
         <h1>ГАРАНТІЇ</h1>
 
         <div className='guarantie'>
-          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`}/>
+          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`} alt=""/>
           <p>Якість — професійна обробка та відбір найкращих кадрів.</p>
         </div>
         <div className='guarantie'>
-          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`}/>
+          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`} alt=""/>
           <p>Терміни — фото вчасно, або знижка.</p>
         </div>
         <div className='guarantie'>
-          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`}/>
+          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`} alt=""/>
           <p>Конфіденційність — без публікації без вашої згоди.</p>
         </div>
         <div className='guarantie'>
-          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`}/>
+          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`} alt=""/>
           <p>Прозорість — чіткий договір і зрозумілі умови.</p>
         </div>
         <div className='guarantie'>
-          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`}/>
+          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`} alt=""/>
           <p>Підтримка на всіх етапах — від підготовки до фінальних фото.
           </p>
         </div>
         <div className='guarantie'>
-          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`}/>
+          <img src={`${process.env.PUBLIC_URL}/icons/checklist.png`} alt=""/>
           <p>Індивідуальний підхід — зйомка під ваш стиль та запит.</p>
         </div>
       </div>
@@ -200,7 +200,7 @@ function LandingPage() {
       </div>
 
       <div className='bottom-part'>
-        <img src={`${process.env.PUBLIC_URL}/images/full-logo.jpg`}/>
+        <img src={`${process.env.PUBLIC_URL}/images/full-logo.jpg`} alt="Katya Photography"/>
         <p>© 2025 Katerinn Video. Усі права застережено.</p>
         <a className='admin-footer-link' href='#/login'>Вхід адміністратора</a>
       </div>
